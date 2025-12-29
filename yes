@@ -1,0 +1,38 @@
+local player = game.Players.LocalPlayer
+local brainRod = workspace.BrainRod -- Reference to the Brain Rod in the game world
+local collectZone = workspace.CollectZone -- Reference to the target player's collect zone
+local hasStolen = false -- Flag to track if the player has stolen the brain rod
+local exitButton = script.Parent -- Reference to the Exit button (make sure this is the correct path)
+
+-- Function to steal the brain rod
+function StealBrainRod()
+    if not hasStolen then
+        hasStolen = true
+        brainRod:Destroy() -- Remove the brain rod from the world
+        print("Brain Rod Stolen!")
+    end
+end
+
+-- Function to teleport the player to the collect zone
+function ExitBase()
+    if hasStolen then
+        TeleportToCollectZone()
+    else
+        print("You need to steal the brain rod first!")
+    end
+end
+
+-- Teleport the player to the other player's collect zone
+function TeleportToCollectZone()
+    player.Character:SetPrimaryPartCFrame(collectZone.CFrame) -- Move player to collect zone
+    print("Player teleported to collect zone.")
+end
+
+-- Connect the button click event
+exitButton.MouseButton1Click:Connect(ExitBase)
+
+-- Example usage: Link the StealBrainRod function to the event when the player steals the brain rod
+-- This might be triggered by another button, or when the player collides with the rod
+-- Assuming some other part of your game calls this, like:
+-- StealBrainRod() when the player picks it up.
+
